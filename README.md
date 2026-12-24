@@ -3,9 +3,6 @@
   <img src="https://github.com/user-attachments/assets/d12fb693-06be-40d3-99a5-e8ed53d0a451#gh-dark-mode-only" />
 </p>
 
-![Python](https://img.shields.io/badge/Python-3670A0?style=flat&logo=python&logoColor=ffdd54)
-![GitHub](https://img.shields.io/github/license/blasf1/MintEDGE)
-![GitHub repo size](https://img.shields.io/github/repo-size/blasf1/MintEDGE)
 
 ## What is MintEDGE?
 
@@ -47,7 +44,7 @@ There are two main ways to run MintEDGE:
 #### 1.1 Clone the repository:
 
 ```bash
-git clone https://github.com/blasf1/MintEDGE.git
+git clone https://codeberg.org/blasf1/MintEDGE.git
 cd MintEDGE
 ```
 
@@ -70,22 +67,24 @@ pip install -r requirements.txt
 #### 1.4 Install SUMO and its dependencies
 On Debian/Ubuntu:
 ```bash
-sudo apt-get update
-sudo apt-get install -y sumo sumo-tools sumo-doc
+sudo apt install -y software-properties-common
+sudo add-apt-repository ppa:sumo/stable
+sudo apt update
+sudo apt install -y sumo sumo-tools
 ```
 Make sure the `sumo` binary is on your `PATH`:
 ```bash
 which sumo
 sumo --version
 ```
-If `sumo --version` prints a version number (e.g. `1.24.0`), you’re good.
+If `sumo --version` prints a version number above 1.28.0, you're good.
 
 ### 2. Windows and MacOS installation using Docker
 
 #### 2.1 Clone the repository:
 
 ```bash
-git clone https://github.com/blasf1/MintEDGE.git
+git clone https://codeberg.org/blasf1/MintEDGE.git
 cd MintEDGE
 ```
 
@@ -384,7 +383,7 @@ Contributions are welcome.
   - why you changed it,
   - how you verified it (commands / scenarios).
 
-That’s it. Standard GitHub fork/branch/PR workflow applies.
+That’s it. Standard Git fork/branch/PR workflow applies.
 
 ## References
 
