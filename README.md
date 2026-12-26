@@ -1,8 +1,4 @@
-<p align="left">
-  <img src="https://private-user-images.githubusercontent.com/16418104/520178411-88eb652d-049e-48e4-af4a-7c2a9423b74b.svg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njg0OTIyNTIsIm5iZiI6MTc2ODQ5MTk1MiwicGF0aCI6Ii8xNjQxODEwNC81MjAxNzg0MTEtODhlYjY1MmQtMDQ5ZS00OGU0LWFmNGEtN2MyYTk0MjNiNzRiLnN2Zz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjAxMTUlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwMTE1VDE1NDU1MlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTBkMWQ4ZjY5YjhkMzg1NDU0ZmJmZDk1ODNjNzQwYTMzZmMwMzY3YTA4OGEzY2EzNTMxZTE0N2Y4MTVhZmU0MTYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.EBTTaEq533FI2fpRPU4EW6qvgQdYKBGgYwXQuYnA3xQ#gh-light-mode-only" />
-  <img src="https://github.com/user-attachments/assets/d12fb693-06be-40d3-99a5-e8ed53d0a451#gh-dark-mode-only" />
-</p>
-
+# MintEDGE
 
 ## What is MintEDGE?
 
@@ -39,12 +35,14 @@ There are two main ways to run MintEDGE:
 1. **Linux (native install, recommended)**: you have to use Ubuntu/Debian based distribution.
 2. **macOS & Windows (Docker)**: use this one if you don't want to use Linux.
 
+An interactive installer for Ubuntu/Debian is available at `scripts/install.sh`.
+
 ### 1. Native installation in Linux
 
 #### 1.1 Clone the repository:
 
 ```bash
-git clone https://codeberg.org/blasf1/MintEDGE.git
+git clone https://github.com/mbjallow6/MintEDGE.git
 cd MintEDGE
 ```
 
@@ -84,7 +82,7 @@ If `sumo --version` prints a version number above 1.28.0, you're good.
 #### 2.1 Clone the repository:
 
 ```bash
-git clone https://codeberg.org/blasf1/MintEDGE.git
+git clone https://github.com/mbjallow6/MintEDGE.git
 cd MintEDGE
 ```
 
@@ -120,6 +118,10 @@ You can adjust the simulation time, the seed and the output file in the command 
 ### Cache
 When generating a SUMO network file this is stored in the `maps` folder within the current working directory. The OSM file used for the generation is also cached in this directory. To clear the cache you can just delete this folder.
 
+## Web dashboard
+
+A local web dashboard for monitoring simulations in real time is included in the `dashboard/` folder. See [dashboard/README.md](dashboard/README.md) for setup and usage.
+
 ## Project Structure
 
 At the top level you will find (simplified):
@@ -132,6 +134,12 @@ Global configuration file for network infrastructure, services, mobility, simula
 
 - `mintedge/`:
 Package with the simulator's logic, including the orchestrator, the energy model, the infrastructure...
+
+- `dashboard/`:
+Web dashboard (FastAPI backend and React frontend) for monitoring simulations in real time.
+
+- `scripts/`:
+Helper scripts: interactive installer, Docker Compose launcher for the dashboard, and a dashboard check script.
 
 - `scenario/`:
 Simulated scenario files (infrastructure and mobility data). By default we provide information on the BSs and (some) backhaul links in the Netherlands.
